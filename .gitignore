@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Cache e arquivos brutos duplicados da coleta
+/dados/raw/cache/
+/dados/raw/*.csv
+/dados/raw/*.json
+!/dados/raw/manifesto_2025.json
+
+# Aliases duplicados dos arquivos processados
+/dados/processed/votos_2025.csv
+/dados/processed/votacoes_2025.csv
+/dados/processed/orientacoes_2025.csv
+
+# Saídas temporárias
+*.part

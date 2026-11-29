@@ -1,0 +1,69 @@
+{
+  "ano": 2025,
+  "geradoEm": "2026-11-29T01:26:38.111384+00:00",
+  "apiBase": "https://dadosabertos.camara.leg.br/api/v2",
+  "fonteBulk": {
+    "votacoes": "https://dadosabertos.camara.leg.br/arquivos/votacoes/csv/votacoes-2025.csv",
+    "votos": "https://dadosabertos.camara.leg.br/arquivos/votacoesVotos/csv/votacoesVotos-2025.csv",
+    "orientacoes": "https://dadosabertos.camara.leg.br/arquivos/votacoesOrientacoes/csv/votacoesOrientacoes-2025.csv"
+  },
+  "filtro": {
+    "siglaOrgao": "PLEN",
+    "aplicadoAposResposta": true
+  },
+  "janelas": [
+    {
+      "dataInicio": "2025-01-01",
+      "dataFim": "2025-03-31",
+      "maximoMeses": 3
+    },
+    {
+      "dataInicio": "2025-04-01",
+      "dataFim": "2025-06-30",
+      "maximoMeses": 3
+    },
+    {
+      "dataInicio": "2025-07-01",
+      "dataFim": "2025-09-30",
+      "maximoMeses": 3
+    },
+    {
+      "dataInicio": "2025-10-01",
+      "dataFim": "2025-12-31",
+      "maximoMeses": 3
+    }
+  ],
+  "arquivos": {
+    "raw": [
+      "dados/raw/votacoes_2025.json",
+      "dados/raw/votos_2025.json",
+      "dados/raw/orientacoes_2025.json",
+      "dados/raw/orientacoes_bancada_2025.json",
+      "dados/raw/deputados_2025.json"
+    ],
+    "processed": [
+      "dados/processed/votacoes_2025.csv",
+      "dados/processed/votacoes_plenario_2025.csv",
+      "dados/processed/votos_2025.csv",
+      "dados/processed/votos_individuais_2025.csv",
+      "dados/processed/orientacoes_2025.csv",
+      "dados/processed/orientacoes_bancada_2025.csv",
+      "dados/processed/deputados_2025.csv"
+    ],
+    "cache": "dados/raw/cache"
+  },
+  "contagens": {
+    "votacoes": 429,
+    "votos": 170796,
+    "orientacoes": 4126,
+    "deputados": 551,
+    "orientacoesIndisponiveis": 1
+  },
+  "cacheHits": 25,
+  "requisicoesHTTP": 0,
+  "retries": 0,
+  "erros": [],
+  "votacoesSemOrientacoes": [
+    "2576389-4"
+  ]
+}
