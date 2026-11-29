@@ -17,13 +17,22 @@ A fonte é o portal Dados Abertos da Câmara dos Deputados. O recorte é o órg�
 
 A coleta validada encontrou 2.041 registros de votação do Plenário, 429 votações com votos individuais, 170.796 registros de voto, 551 deputados e 4.126 orientações de bancada. Votos ausentes, liberados, não registrados e não comparecimento não entram no denominador da concordância.
 
+## Métodos usados e justificativa
+
+- **Rede de concordância ponderada**. Deputados são nós e o peso da aresta é a proporção de votos iguais. Essa representação transforma o comportamento observado nas votações em uma estrutura comparável entre pares.
+- **Filtro de 30 votações comuns e peso mínimo de 0,80**. O mínimo reduz pesos instáveis e o corte destaca alianças de votação mais consistentes.
+- **Grau, força, betweenness, closeness, eigenvector e PageRank**. Essas medidas descrevem volume de conexões, posição intermediária e proximidade com deputados estruturalmente relevantes.
+- **Louvain e modularidade**. A detecção de comunidades permite comparar agrupamentos de votação com as siglas partidárias. NMI e ARI quantificam essa correspondência.
+- **Erdős–Rényi e modelo de configuração**. As referências aleatórias ajudam a avaliar clustering, componentes e caminhos sem atribuir significado à rede observada a partir de uma única estatística.
+- **Orientações de bancada**. Os registros oficiais são resumidos como contexto da votação e mantidos separados da atribuição partidária individual.
+- **Jaccard entre períodos**. A separação temporal fornece uma avaliação exploratória de novas alianças com uma medida simples de vizinhança.
+
 ## Como reproduzir
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/baixar_dados_camara.py --rate-limit 0.25
-.venv/bin/python scripts/criar_notebook.py
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   .venv/bin/jupyter nbconvert --to notebook --execute \
   notebooks/analise_rede_camara_2025.ipynb \
