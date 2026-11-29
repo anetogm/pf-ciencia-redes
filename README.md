@@ -4,8 +4,7 @@ Este projeto constrói uma rede de deputados federais a partir da concordância 
 
 ## Entregas
 
-- `notebooks/analise_rede_camara_2025.ipynb` contém o fluxo reprodutível.
-- `notebooks/analise_rede_camara_2025_executado.ipynb` contém a execução validada.
+- `notebooks/analise-camara.ipynb` contém o fluxo completo com a execução validada.
 - `scripts/baixar_dados_camara.py` coleta os arquivos oficiais, usa cache e mantém fallback para a API REST.
 - `dados/processed/` contém os dados tratados, a rede GEXF, arestas, centralidades, comunidades e comparações.
 - `figuras/` contém as figuras geradas.
@@ -35,8 +34,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/baixar_dados_camara.py --rate-limit 0.25
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   .venv/bin/jupyter nbconvert --to notebook --execute \
-  notebooks/analise_rede_camara_2025.ipynb \
-  --output notebooks/analise_rede_camara_2025_executado.ipynb \
+  notebooks/analise-camara.ipynb \
+  --output analise-camara-reexecutado.ipynb \
   --ExecutePreprocessor.timeout=600
 ```
 
