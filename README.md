@@ -1,16 +1,15 @@
 # Análise das alianças e da polarização nas votações da Câmara
 
-Projeto final de Ciência das Redes baseado na proposta do PDF entregue no Moodle. A rede tem deputados federais como nós e uma aresta entre dois deputados quando eles concordam em pelo menos 80% das votações nominais em que ambos registraram voto explícito, com pelo menos 30 votações em comum.
+Este projeto constrói uma rede de deputados federais a partir da concordância em votações nominais do Plenário em 2025. Dois deputados são ligados quando concordam em pelo menos 80% das votações em que ambos registraram voto explícito, com pelo menos 30 votações em comum.
 
 ## Entregas
 
 - `notebooks/analise_rede_camara_2025.ipynb` contém o fluxo reprodutível.
-- `notebooks/analise_rede_camara_2025_executado.ipynb` é a execução validada.
-- `scripts/baixar_dados_camara.py` coleta os CSVs anuais oficiais, usa cache e mantém fallback para a API REST.
-- `dados/processed/` contém os votos, votações, orientações, rede GEXF, arestas, centralidades, comunidades e comparações.
+- `notebooks/analise_rede_camara_2025_executado.ipynb` contém a execução validada.
+- `scripts/baixar_dados_camara.py` coleta os arquivos oficiais, usa cache e mantém fallback para a API REST.
+- `dados/processed/` contém os dados tratados, a rede GEXF, arestas, centralidades, comunidades e comparações.
 - `figuras/` contém as figuras geradas.
 - `relatorios/resumo_resultados.md` registra os resultados da execução.
-- `MATERIAIS_MOODLE.md` documenta quais conteúdos da disciplina foram aplicados e quais ficaram como extensões opcionais.
 
 ## Fonte e recorte
 
@@ -32,7 +31,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   --ExecutePreprocessor.timeout=600
 ```
 
-O notebook fixa a semente 42. A visualização usa uma subrede das arestas mais fortes para manter o custo baixo, enquanto as métricas são calculadas na rede completa. A análise de k-cliques fica desativada por padrão porque a rede densa torna essa enumeração combinatória. A avaliação de link prediction usa uma amostra fixa de pares e reporta ROC-AUC e average precision.
+O notebook fixa a semente 42. A visualização usa uma subrede das arestas mais fortes para manter o custo baixo, enquanto as métricas são calculadas na rede completa. A avaliação de novas alianças usa uma amostra fixa de pares e reporta ROC-AUC e average precision.
 
 ## Resultados principais da execução validada
 
@@ -44,6 +43,6 @@ O notebook fixa a semente 42. A visualização usa uma subrede das arestas mais 
 
 Os resultados são descritivos. Partido é resumido pela moda observada para cada deputado, pois 14 deputados mudam de sigla durante o ano. O peso de concordância não mede causalidade, liderança ou influência política.
 
-## Uso de inteligência artificial
+## Uso de Inteligência Artificial
 
-Foi utilizada uma ferramenta de IA para auxiliar na organização do notebook, revisão de código e interpretação inicial dos conteúdos da disciplina. A coleta, as regras de filtragem, a implementação, a execução e a validação dos resultados foram conferidas no ambiente local. As decisões metodológicas e as conclusões devem ser revisadas pelos autores antes da entrega.
+Utilizei o Codex para apoiar a organização do notebook e a revisão de código. A coleta, as regras de filtragem, a execução, a validação e as conclusões foram revisadas pelos autores.
